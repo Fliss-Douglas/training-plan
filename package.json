@@ -1,0 +1,35 @@
+{
+  "name": "user-service",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "start": "ts-node src/index.ts",
+    "dev": "ts-node --watch src/index.ts",
+    "test:unit": "jest --testPathIgnorePatterns=integration",
+    "test:integration": "jest --testPathPatterns=integration",
+    "migration:generate": "ts-node node_modules/typeorm/cli.js migration:generate --dataSource src/db/data-source.ts",
+    "migration:run": "ts-node node_modules/typeorm/cli.js migration:run --dataSource src/db/data-source.ts",
+    "migration:revert": "ts-node node_modules/typeorm/cli.js migration:revert --dataSource src/db/data-source.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.6.2",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "apollo-server": "^3.13.0",
+    "class-validator": "^0.14.2",
+    "graphql": "^16.11.0",
+    "pg": "^8.16.3",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.27"
+  }
+}
